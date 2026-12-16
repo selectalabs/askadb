@@ -21,7 +21,7 @@ a{color:var(--accent)}h1{font-size:34px;margin:.4em 0 .2em;letter-spacing:-.02em
 <div class="w">
   <a class="logo" href="../"><img src="../icon.png" alt="">AskaDB</a>
   <h1>Privacy policy</h1>
-  <p class="m">AskaDB is made by Selecta Labs. Last updated: 22 November 2026.</p>
+  <p class="m">AskaDB is made by Selecta Labs. Last updated: 16 December 2026.</p>
 
   <div class="box"><b>In short:</b> AskaDB runs on your computer. It has no accounts, no ads and no tracking. It reads your data and never changes it. Your data rows are never sent to an AI.</div>
 
@@ -44,6 +44,16 @@ a{color:var(--accent)}h1{font-size:34px;margin:.4em 0 .2em;letter-spacing:-.02em
     <li>If you choose a cloud provider (for example Google Gemini, Groq or OpenAI), you use <b>your own account and key</b>. Their privacy policy applies to what they receive. Some free plans may use prompts to improve their models. Read your provider's terms.</li>
   </ul>
 
+  <h2>AI tools you connect (MCP)</h2>
+  <p>If you turn on <b>AI tools</b> in AskaDB, AI tools on your computer such as Claude, Cursor, Codex or VS Code can use the data sources you share. It is off by default, and each data source stays off until you share it.</p>
+  <ul>
+    <li><b>Names only:</b> the AI tool receives table and column names.</li>
+    <li><b>Names and results:</b> the AI tool may also run read-only queries and receive the rows. Those rows then go to that AI tool and its provider, under their terms.</li>
+    <li>The AI tool never receives your database passwords or connection details. It connects through a local pipe on your computer, not the network.</li>
+    <li>AskaDB keeps a list of the AI tools' recent calls (tool, data source, row count and SQL) on your computer only. You can clear it at any time.</li>
+  </ul>
+  <p>See <a href="../security/">Security</a> for how this works.</p>
+
   <h2>What we collect</h2>
   <p>By default, nothing. AskaDB has no crash reporting and no accounts, and Selecta Labs never receives your questions, your data or your keys.</p>
   <p><b>Optional anonymous usage statistics.</b> Off until you turn them on (AskaDB asks once, and you can change it any time in AI settings). If you turn them on, AskaDB sends Selecta Labs a random install ID, the app version, where it was installed from (Microsoft Store or installer), the Windows version, one mark for each day the app is used, and how many times each feature was used that day (for example "3 reports, 1 PDF export") with the <i>types</i> of data sources used (for example "PostgreSQL" or "Excel"). It never sends your questions, SQL, table or column names, connection details, file names, email addresses or any data. The statistics are stored with Supabase, can only be read by Selecta Labs admins, and are used only to see how often the app is used and which features to improve. Turn them off and nothing more is sent; counts waiting on your computer are deleted.</p>
@@ -57,9 +67,10 @@ a{color:var(--accent)}h1{font-size:34px;margin:.4em 0 .2em;letter-spacing:-.02em
   <h2>Children</h2>
   <p>AskaDB is a work tool and is not directed at children.</p>
 
-  <h2>Changes and contact</h2>
   <h2>Website analytics</h2>
   <p>Our websites use Cloudflare Web Analytics to count page visits. It uses no cookies, does not track you across sites, and does not identify you. The app sends usage statistics only if you turn them on (see "What we collect").</p>
+
+  <h2>Changes and contact</h2>
   <p>If this policy changes, we will update the date above. Questions? Open an issue at <a href="https://github.com/selectalabs/askadb/issues">github.com/selectalabs/askadb/issues</a>.</p>
   <p class="m" style="margin-top:28px"><a href="../">AskaDB home</a> &middot; <a href="https://apps.microsoft.com/detail/9N9RGB8ZRK8N" target="_blank" rel="noopener">Microsoft Store</a> &middot; <a href="https://selectalabs.github.io/" target="_blank" rel="noopener">Selecta Labs</a></p>
 </div>

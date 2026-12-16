@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskaDB security</title>
+<meta name="description" content="How AskaDB keeps your data safe: read-only by design, your data stays on your PC, the AI sees names not rows, and you choose what AI tools can use.">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#0e0f14;--panel:#15161d;--line:#2a2d3a;--ink:#eeeff5;--muted:#a2a5b8;--accent:#8b6cff;--soft:rgba(139,108,255,.14);--ok:#3ecf8e}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6fa;--panel:#fff;--line:#e3e1ee;--ink:#15131f;--muted:#5a5670;--accent:#5b3fe0;--soft:rgba(91,63,224,.10);--ok:#16a06b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:24px 16px 70px}
+a{color:var(--accent)}h1{font-size:36px;margin:.5em 0 .2em;letter-spacing:-.02em}h2{font-size:21px;margin:2em 0 .5em;letter-spacing:-.01em}
+.m{color:var(--muted)}ul{padding-left:20px}li{margin:.35em 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:inherit}.logo img{width:30px;height:30px;border-radius:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lead{border-color:var(--accent);background:var(--soft)}
+.flow{margin:18px 0 6px;overflow-x:auto}.flow svg{width:100%;min-width:620px;height:auto;display:block}
+.flow text{font-family:inherit}
+.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.t td:first-child{font-weight:600;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .box h3{margin:0 0 6px;font-size:16px}.grid .box p{margin:0;color:var(--muted);font-size:15px}
+.ok{color:var(--ok);font-weight:700;margin-right:6px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.t td:first-child{white-space:normal}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="logo" href="../"><img src="../icon.png" alt="">AskaDB</a>
+  <h1>Security</h1>
+  <p class="m">How AskaDB keeps your data safe. Made by Selecta Labs. Last updated: 16 December 2026.</p>
+
+  <div class="box lead"><b>In short:</b> AskaDB runs on your PC and only reads. It cannot change your data. The AI sees table and column names, never your rows. AI tools such as Claude or Cursor see only the data sources you share, at the level you choose. Selecta Labs receives none of your data.</div>
+
+  <h2>What stays on your PC, and what goes out</h2>
+  <div class="box flow" role="img" aria-label="Your data stays on your PC. Only names go to the AI. AI tools get what you share. Selecta Labs gets nothing.">
+    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <rect x="16" y="16" width="420" height="368" rx="14" fill="var(--soft)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="36" y="48" font-size="17" font-weight="700" fill="var(--ink)">Your PC</text>
+      <text x="36" y="70" font-size="13" fill="var(--muted)">Everything here stays here</text>
+      <rect x="36" y="88" width="180" height="76" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="52" y="116" font-size="15" font-weight="600" fill="var(--ink)">Your databases</text>
+      <text x="52" y="138" font-size="13" fill="var(--muted)">SQL Server, PostgreSQL,</text>
+      <text x="52" y="155" font-size="13" fill="var(--muted)">MySQL, Oracle, files</text>
+      <rect x="236" y="88" width="180" height="76" rx="10" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="252" y="116" font-size="15" font-weight="600" fill="var(--ink)">AskaDB</text>
+      <text x="252" y="138" font-size="13" fill="var(--muted)">read-only queries,</text>
+      <text x="252" y="155" font-size="13" fill="var(--muted)">always rolled back</text>
+      <path d="M216 126H232" stroke="var(--muted)" stroke-width="1.5" marker-start="url(#ar)" fill="none"/>
+      <rect x="36" y="184" width="380" height="180" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="52" y="212" font-size="15" font-weight="600" fill="var(--ink)">Kept on your PC only</text>
+      <text x="52" y="238" font-size="13.5" fill="var(--ink)">• Your data rows and query results</text>
+      <text x="52" y="262" font-size="13.5" fill="var(--ink)">• Passwords and AI keys, encrypted by Windows</text>
+      <text x="52" y="286" font-size="13.5" fill="var(--ink)">• Saved questions, reports and schedules</text>
+      <text x="52" y="310" font-size="13.5" fill="var(--ink)">• The activity log of AI tools</text>
+      <text x="52" y="334" font-size="13.5" fill="var(--ink)">• Excel and CSV files (opened in memory)</text>
+      <rect x="492" y="40" width="292" height="92" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="508" y="68" font-size="15" font-weight="600" fill="var(--ink)">AI provider you choose</text>
+      <text x="508" y="90" font-size="13" fill="var(--muted)">gets your question and the names</text>
+      <text x="508" y="107" font-size="13" fill="var(--muted)">of tables and columns. Never rows.</text>
+      <text x="508" y="124" font-size="13" fill="var(--muted)">Ollama: nothing leaves your PC.</text>
+      <rect x="492" y="152" width="292" height="92" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="508" y="180" font-size="15" font-weight="600" fill="var(--ink)">Your AI tools (MCP)</text>
+      <text x="508" y="202" font-size="13" fill="var(--muted)">Claude, Cursor, Codex: only the</text>
+      <text x="508" y="219" font-size="13" fill="var(--muted)">sources you share. Names, or names</text>
+      <text x="508" y="236" font-size="13" fill="var(--muted)">and read-only results. Off by default.</text>
+      <rect x="492" y="264" width="292" height="92" rx="10" fill="var(--panel)" stroke="var(--line)"/>
+      <text x="508" y="292" font-size="15" font-weight="600" fill="var(--ink)">Selecta Labs</text>
+      <text x="508" y="314" font-size="13" fill="var(--muted)">gets none of your data. Optional</text>
+      <text x="508" y="331" font-size="13" fill="var(--muted)">anonymous feature counts, only if</text>
+      <text x="508" y="348" font-size="13" fill="var(--muted)">you turn them on.</text>
+      <path d="M436 110H488" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+      <text x="444" y="102" font-size="12" fill="var(--muted)">names</text>
+      <path d="M436 198H488" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)" fill="none"/>
+      <text x="444" y="190" font-size="12" fill="var(--muted)">you pick</text>
+      <path d="M436 310H488" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)" fill="none"/>
+      <text x="444" y="302" font-size="12" fill="var(--muted)">counts</text>
+    </svg>
+  </div>
+
+  <h2>Our promises</h2>
+  <table class="t">
+    <tr><th>Promise</th><th>How AskaDB keeps it</th></tr>
+    <tr><td><span class="ok">✓</span>Your data stays on your PC</td><td>No cloud and no account. AskaDB opens no network port. Use Ollama for a fully local AI.</td></tr>
+    <tr><td><span class="ok">✓</span>Read-only by design</td><td>Only one SELECT runs at a time, inside a transaction that is always rolled back. It cannot change data.</td></tr>
+    <tr><td><span class="ok">✓</span>The AI sees names, not rows</td><td>Only your question and the table and column names (and their descriptions) go to the AI provider.</td></tr>
+    <tr><td><span class="ok">✓</span>Any AI you choose</td><td>Your own key with the provider you pick, or a local model.</td></tr>
+    <tr><td><span class="ok">✓</span>You choose what AI tools get</td><td>Every data source is off until you share it: names only, or names and read-only results.</td></tr>
+    <tr><td><span class="ok">✓</span>You see every query</td><td>The AI tools window lists every call: which tool, which source, how many rows, and the SQL.</td></tr>
+    <tr><td><span class="ok">✓</span>Secrets stay secret</td><td>Passwords and keys are encrypted by Windows. Columns that hold passwords or tokens are hidden in results.</td></tr>
+  </table>
+
+  <h2>How AskaDB protects your database</h2>
+  <div class="grid">
+    <div class="box"><h3>One SELECT only</h3><p>Every query is checked before it runs. Writes, schema changes and hidden second statements are refused.</p></div>
+    <div class="box"><h3>Always rolled back</h3><p>Each query runs inside a read-only transaction that ends with a rollback, so even a mistake changes nothing.</p></div>
+    <div class="box"><h3>Safe limits</h3><p>At most 1,000 rows and 30 seconds per query, so a big question cannot slow your server down.</p></div>
+    <div class="box"><h3>Read-only login</h3><p>We still recommend a database login with read-only rights. For Odoo, AskaDB gives you a script that creates one.</p></div>
+  </div>
+
+  <h2>AI tools (MCP): Claude, Cursor, Codex and more</h2>
+  <ul>
+    <li><b>Off until you turn it on,</b> in AskaDB &gt; AI tools. Each data source then starts at <i>Off</i>.</li>
+    <li><b>No network port.</b> AI tools reach AskaDB through a local pipe on your PC. A random key is saved in your Windows user folder, so only programs running as you can connect.</li>
+    <li><b>Your passwords stay in AskaDB.</b> The AI tool never sees connection details.</li>
+    <li><b>Names only</b> lets the AI tool see table and column names and write SQL for you. <b>Names and results</b> also lets it run read-only queries and read the rows. Those rows then go to that AI tool and its provider, so share only what you are allowed to.</li>
+    <li><b>Same protections:</b> every query from an AI tool goes through the same read-only check, rollback and limits as the app.</li>
+  </ul>
+
+  <h2>Recommendations for IT teams</h2>
+  <ul>
+    <li>Give AskaDB its own database login with read-only rights, limited to the schemas people need.</li>
+    <li>For sensitive databases, use a local model (Ollama) so even the names stay on the PC.</li>
+    <li>Share data sources with AI tools as <i>Names only</i> unless people need results.</li>
+    <li>Check the AI tools activity list from time to time.</li>
+  </ul>
+
+  <h2>Report a security issue</h2>
+  <p>Found a problem? Email <a href="mailto:selectaai.support@gmail.com?subject=AskaDB%20security">selectaai.support@gmail.com</a> with "AskaDB security" in the subject. Please do not share it publicly until we have fixed it.</p>
+
+  <p class="m">More detail: <a href="../privacy/">privacy policy</a>.</p>
+  <footer><a href="../">AskaDB home</a> · <a href="../pricing/">Pricing</a> · <a href="../privacy/">Privacy</a> · <a href="https://apps.microsoft.com/detail/9N9RGB8ZRK8N" target="_blank" rel="noopener">Microsoft Store</a> · © Selecta Labs</footer>
+</div>
+<!-- Cloudflare Web Analytics (cookieless) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14b815511a342139e45caa17a19e7ff"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
