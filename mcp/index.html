@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskaDB MCP server: read-only database access for Claude, Cursor and VS Code</title>
+<meta name="description" content="Let Claude, Cursor, Codex, VS Code and JetBrains read SQL Server, PostgreSQL, MySQL, Oracle, SQLite and Excel through AskaDB. Read-only, on your PC, and you choose what each data source shares.">
+<link rel="icon" href="../icon.png">
+<link rel="canonical" href="https://selectalabs.github.io/askadb/mcp/">
+<style>
+:root{--bg:#0e0f14;--panel:#15161d;--line:#2a2d3a;--ink:#eeeff5;--muted:#a2a5b8;--accent:#8b6cff;--soft:rgba(139,108,255,.14);--ok:#3ecf8e}
+@media(prefers-color-scheme:light){:root{--bg:#f6f6fa;--panel:#fff;--line:#e3e1ee;--ink:#15131f;--muted:#5a5670;--accent:#5b3fe0;--soft:rgba(91,63,224,.10);--ok:#16a06b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:860px;margin:0 auto;padding:24px 16px 70px}
+a{color:var(--accent)}h1{font-size:36px;margin:.5em 0 .2em;letter-spacing:-.02em}h2{font-size:21px;margin:2em 0 .5em;letter-spacing:-.01em}
+.m{color:var(--muted)}ul{padding-left:20px}li{margin:.35em 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:inherit}.logo img{width:30px;height:30px;border-radius:8px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.lead{border-color:var(--accent);background:var(--soft)}
+.flow{margin:18px 0 6px;overflow-x:auto}.flow svg{width:100%;min-width:620px;height:auto;display:block}
+.flow text{font-family:inherit}
+.t{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.t th,.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.t td:first-child{font-weight:600;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .box h3{margin:0 0 6px;font-size:16px}.grid .box p{margin:0;color:var(--muted);font-size:15px}
+.ok{color:var(--ok);font-weight:700;margin-right:6px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,Consolas,monospace;margin:8px 0 0}pre code{border:0;padding:0;background:none}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:40px;margin:.8em 0}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}.btn{display:inline-block;padding:10px 16px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}
+h3{font-size:16px;margin:1.4em 0 .3em}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.t td:first-child{white-space:normal}h1{font-size:30px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can the AI tool change my data?","acceptedAnswer":{"@type":"Answer","text":"No. Every query from an AI tool is checked to be one SELECT and runs inside a transaction that is always rolled back, with a 1,000-row and 30-second limit."}},
+{"@type":"Question","name":"Does the AI tool see my database password?","acceptedAnswer":{"@type":"Answer","text":"No. Connection details stay in AskaDB. The AI tool only talks to AskaDB through a local pipe on your PC."}},
+{"@type":"Question","name":"Which databases work?","acceptedAnswer":{"@type":"Answer","text":"SQL Server, PostgreSQL, MySQL, Oracle, SQLite, Excel and CSV files. AskaDB also knows the Odoo database layout."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Sharing table and column names with AI tools is free. Letting AI tools run read-only queries is part of AskaDB Pro, with a 14-day free trial."}}]}
+</script>
+</head>
+<body>
+<div class="w">
+  <a class="logo" href="../"><img src="../icon.png" alt="">AskaDB</a>
+  <h1>Your database, inside Claude and Cursor. Read-only.</h1>
+  <p class="m">AskaDB is an MCP server for your own databases. Claude, Cursor, Codex, VS Code, JetBrains and other AI tools can list your tables, write SQL and run read-only queries. You choose what each data source shares. Your passwords never leave AskaDB.</p>
+
+  <div class="cta">
+    <a class="btn p" href="https://apps.microsoft.com/detail/9N9RGB8ZRK8N" target="_blank" rel="noopener">Get AskaDB free</a>
+    <a class="btn" href="#setup">Set up your AI tool</a>
+    <a class="btn" href="https://github.com/selectalabs/askadb-mcp" target="_blank" rel="noopener">Source on GitHub</a>
+  </div>
+
+  <div class="box lead"><b>Works with</b> SQL Server, PostgreSQL, MySQL, Oracle, SQLite, Excel and CSV, and it knows Odoo. Listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.selectalabs/askadb-mcp" target="_blank" rel="noopener">official MCP Registry</a> and on <a href="https://glama.ai/mcp/servers/selectalabs/askadb-mcp" target="_blank" rel="noopener">Glama</a>.</div>
+
+  <h2>What you can ask</h2>
+  <ul>
+    <li>"Which tables hold our invoices, and how do they join to customers?"</li>
+    <li>"Top 10 customers by sales this year, and how they compare to last year."</li>
+    <li>"Write the SQL for unpaid invoices older than 60 days, then run it."</li>
+    <li>"Look at the orders schema and explain it to a new developer."</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Install AskaDB</b> from the Microsoft Store and add your database or file. Free, no account.</li>
+    <li><b>Open AI tools</b> in the AskaDB sidebar, turn it on, and pick what each data source shares: <i>Off</i>, <i>Names only</i>, or <i>Names + results</i>.</li>
+    <li><b>Click your AI tool.</b> One click for Claude Desktop, Cursor, VS Code and Codex. Or paste one of the setups below.</li>
+    <li><b>Ask.</b> The AI tool calls AskaDB. Every call shows up in the AI tools activity list.</li>
+  </ol>
+
+  <h2>Safe by design</h2>
+  <div class="grid">
+    <div class="box"><h3>One SELECT, rolled back</h3><p>Writes, schema changes and hidden second statements are refused. Every query ends with a rollback.</p></div>
+    <div class="box"><h3>Off until you share</h3><p>Each data source starts at Off. Names only lets the AI write SQL without seeing rows.</p></div>
+    <div class="box"><h3>No passwords, no port</h3><p>Connection details stay in AskaDB. AI tools connect through a local pipe with a random key.</p></div>
+    <div class="box"><h3>Secrets hidden</h3><p>Columns that hold passwords or tokens are hidden in results. At most 1,000 rows and 30 seconds.</p></div>
+  </div>
+  <p class="m">More in <a href="../security/">Security</a>.</p>
+
+  <h2 id="setup">Set up your AI tool</h2>
+  <p class="m">The AI tools window in AskaDB does this for you. These are the same setups by hand. They need Node.js 18 or newer (Claude Desktop brings its own).</p>
+
+  <h3>Claude Code</h3>
+  <pre><code>claude mcp add --scope user askadb -- npx -y askadb-mcp</code></pre>
+
+  <h3>Cursor, Windsurf, Claude Desktop and most other tools</h3>
+  <pre><code>{
+  "mcpServers": {
+    "askadb": { "command": "npx", "args": ["-y", "askadb-mcp"] }
+  }
+}</code></pre>
+
+  <h3>VS Code</h3>
+  <pre><code>{
+  "servers": {
+    "askadb": { "type": "stdio", "command": "npx", "args": ["-y", "askadb-mcp"] }
+  }
+}</code></pre>
+
+  <h3>Codex</h3>
+  <pre><code>[mcp_servers.askadb]
+command = "npx"
+args = ["-y", "askadb-mcp"]</code></pre>
+
+  <h3>JetBrains (IntelliJ IDEA, PyCharm, DataGrip, Rider)</h3>
+  <p>Settings &gt; Tools &gt; AI Assistant &gt; Model Context Protocol (MCP) &gt; Add &gt; STDIO, and paste the <code>mcpServers</code> JSON above.</p>
+
+  <h2>Tools the AI gets</h2>
+  <table class="t">
+    <tr><th>Tool</th><th>What it does</th><th>Needs</th></tr>
+    <tr><td>list_data_sources</td><td>The sources you shared, their SQL dialect and access level</td><td>Names only</td></tr>
+    <tr><td>get_schema</td><td>Tables, columns, types, keys, and known rules such as Odoo</td><td>Names only</td></tr>
+    <tr><td>list_saved_questions</td><td>Questions you saved in AskaDB, with their SQL</td><td>Names only</td></tr>
+    <tr><td>run_query</td><td>Runs one read-only SELECT and returns the rows</td><td>Names + results (Pro)</td></tr>
+    <tr><td>run_saved_question</td><td>Runs a saved question, read-only</td><td>Names + results (Pro)</td></tr>
+  </table>
+  <p class="m">Names are free. Running queries from AI tools is part of <a href="../pricing/">AskaDB Pro</a>, with a 14-day free trial.</p>
+
+  <h2>Questions</h2>
+  <h3>Can the AI tool change my data?</h3>
+  <p>No. Every query is checked to be one SELECT and runs inside a transaction that is always rolled back.</p>
+  <h3>Do my rows go to the AI?</h3>
+  <p>With <i>Names only</i>, no: the AI tool sees table and column names. With <i>Names + results</i>, the rows of the queries it runs go to that AI tool and its provider, so share only what you are allowed to.</p>
+  <h3>Do I need a cloud account?</h3>
+  <p>No. AskaDB runs on your PC with no account. The bridge is open source: <a href="https://www.npmjs.com/package/askadb-mcp" target="_blank" rel="noopener">askadb-mcp on npm</a>.</p>
+  <h3>Is AskaDB on Mac?</h3>
+  <p>Not yet. AskaDB is a Windows app today.</p>
+
+  <div class="cta">
+    <a class="btn p" href="https://apps.microsoft.com/detail/9N9RGB8ZRK8N" target="_blank" rel="noopener">Get AskaDB free</a>
+    <a class="btn" href="../demo/">Try the demo</a>
+  </div>
+
+  <footer><a href="../">AskaDB home</a> · <a href="../pricing/">Pricing</a> · <a href="../security/">Security</a> · <a href="../privacy/">Privacy</a> · <a href="https://github.com/selectalabs/askadb-mcp" target="_blank" rel="noopener">GitHub</a> · © Selecta Labs</footer>
+</div>
+<!-- Cloudflare Web Analytics (cookieless) --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c14b815511a342139e45caa17a19e7ff"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
